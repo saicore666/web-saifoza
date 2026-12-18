@@ -185,3 +185,10 @@ html[data-theme="light"] .hero-box p{color:#222}
 #toTop{position:fixed;right:16px;bottom:16px;background:#FFD93D;border:2.5px solid #111;box-shadow:3px 3px 0 #111;width:48px;height:48px;font-size:20px;cursor:pointer;display:none;z-index:50}
 .footer-nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;font-weight:600}
 .footer-nav a{color:#111;text-decoration:underline}
+
+.comment-box,.newsletter-box{background:#fff;border:2.5px solid #111;box-shadow:5px 5px 0 #111;padding:20px;margin:22px 0}
+.newsletter-box{background:#FFD93D}
+.newsletter-box form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.newsletter-box input{flex:1;min-width:200px;border:2.5px solid #111;padding:12px;font-size:1rem;background:#fff;color:#111}
+.newsletter-box button{background:#111;color:#FFD93D;border:2.5px solid #111;padding:12px 20px;font-weight:700;cursor:pointer;min-height:48px}
+.cover-strip{width:100%;border:2.5px solid #111;display:block;margin-bottom:14px}
