@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SAI FOZA // Termux, Jaringan &amp; Trik HP — saifoza.cv</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=17">
+<link rel="stylesheet" href="assets/style.css?v=18">
 <meta name="description" content="SAI FOZA — panduan Termux, jaringan, dan trik HP oleh Sai, dibangun dari HP.">
 <meta property="og:type" content="website"><meta property="og:title" content="SAI FOZA // Termux, Jaringan & Trik HP">
 <meta property="og:description" content="Panduan teknis ringkas: Termux, kode jaringan, optimalisasi Android.">
@@ -25,13 +25,6 @@
 
 <div class="layout-wrapper">
 <aside class="sidebar">
-<div class="sidebar-title">Kategori Panduan</div>
-<div class="menu-list">
-<button class="menu-btn active" data-topic="all" onclick="filterTopic('all',this)">Semua Dokumentasi</button>
-<button class="menu-btn" data-topic="termux" onclick="filterTopic('termux',this)">Termux &amp; CLI</button>
-<button class="menu-btn" data-topic="network" onclick="filterTopic('network',this)">Kode Jaringan</button>
-<button class="menu-btn" data-topic="hp" onclick="filterTopic('hp',this)">Tutorial &amp; Trik HP</button>
-</div>
 <div class="sidebar-title sidebar-title-gap">Tautan</div>
 <div class="menu-list">
 <a class="menu-btn" href="https://mail.saifoza.cv">Ruang Email</a>
@@ -40,19 +33,18 @@
 </aside>
 
 <main id="main">
-<div class="mobile-tabs">
-<button class="tab-pill active" data-topic="all" onclick="filterTopic('all',this)">Semua</button>
-<button class="tab-pill" data-topic="termux" onclick="filterTopic('termux',this)">Termux</button>
-<button class="tab-pill" data-topic="network" onclick="filterTopic('network',this)">Kode Jaringan</button>
-<button class="tab-pill" data-topic="hp" onclick="filterTopic('hp',this)">Tutorial HP</button>
-</div>
-
 <div id="catalog-section">
 <div class="hero-box">
 <span class="prompt">$ whoami — sai@saifoza.cv</span><h1>Dokumentasi Termux, Jaringan &amp; Android</h1>
 <p>Panduan teknis ringkas untuk konfigurasi jaringan, perintah terminal, dan optimalisasi sistem ponsel — oleh Sai, dibangun dari HP.</p>
 </div>
 
+<div class="category-bar" role="tablist" aria-label="Kategori">
+<button class="tab-pill active" data-topic="all" onclick="filterTopic('all',this)">Semua <span class="count" data-count="all">0</span></button>
+<button class="tab-pill" data-topic="termux" onclick="filterTopic('termux',this)">Termux <span class="count" data-count="termux">0</span></button>
+<button class="tab-pill" data-topic="network" onclick="filterTopic('network',this)">Kode Jaringan <span class="count" data-count="network">0</span></button>
+<button class="tab-pill" data-topic="hp" onclick="filterTopic('hp',this)">Tutorial HP <span class="count" data-count="hp">0</span></button>
+</div>
 <div class="articles-grid" id="cardsContainer">
 <article class="article-card" data-topic="termux" onclick="location.href='artikel/hp-web-server-termux.html'">
 <div class="card-top"><span class="tag-termux">● TERMUX</span><span class="muted">10 min</span></div>
@@ -60,7 +52,7 @@
 <p class="card-desc">Panduan lengkap dari nol: pasang Termux, Apache/Nginx/PHP, buat halaman web, akses dari HP lain di WiFi yang sama, sampai online ke internet dengan Cloudflare Tunnel.</p>
 </article>
 </div>
-<div id="kosong">Tidak ada panduan yang cocok.</div>
+<div id="kosong">Belum ada postingan di kategori ini.</div>
 </div>
 
 <div id="reader-section">
@@ -90,7 +82,10 @@ CNAME www  saicore666.github.io</div></div><p>HTTPS diterbitkan otomatis oleh Gi
 };
 function tampil(){var q=document.getElementById('searchInput').value.toLowerCase(),n=0;
 document.querySelectorAll('#cardsContainer .article-card').forEach(function(c){var ok=(topik==='all'||c.dataset.topic===topik)&&c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)n++});
-document.getElementById('kosong').style.display=n?'none':'block'}
+document.getElementById('kosong').style.display=n?'none':'block';
+var hitung={all:0,termux:0,network:0,hp:0};
+document.querySelectorAll('#cardsContainer .article-card').forEach(function(c){hitung.all++;if(hitung[c.dataset.topic]!==undefined)hitung[c.dataset.topic]++});
+document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=hitung[el.dataset.count]||0})}
 function handleSearch(){closeDoc();tampil()}
 function filterTopic(k,el){topik=k;
 document.querySelectorAll('.menu-btn[data-topic],.tab-pill').forEach(function(b){b.classList.toggle('active',b.dataset.topic===k)});
@@ -124,5 +119,5 @@ document.getElementById('reader-section').style.display='block';window.scrollTo(
 function salin(btn){var teks=btn.closest('.code-block').querySelector('.code-body').textContent;
 if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)})}}
 </script>
-<script src="assets/app.js?v=17"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
+<script src="assets/app.js?v=18"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
 </html>
