@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>NET.TOKYO // Termux, Jaringan &amp; Trik HP — saifoza.cv</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
 <meta name="description" content="NET.TOKYO — panduan Termux, jaringan, dan trik HP oleh Sai, dibangun dari HP.">
 <meta property="og:type" content="website"><meta property="og:title" content="NET.TOKYO // Termux, Jaringan & Trik HP">
 <meta property="og:description" content="Panduan teknis ringkas: Termux, kode jaringan, optimalisasi Android.">
@@ -54,25 +54,10 @@
 </div>
 
 <div class="articles-grid" id="cardsContainer">
-<article class="article-card" data-topic="termux" onclick="location.href='artikel/termux-dasar.html'">
-<div class="card-top"><span class="tag-termux">● TERMUX</span><span style="color:var(--text-muted);">3 min</span></div>
-<h2 class="card-title">Konfigurasi Dasar Termux &amp; Instalasi Paket Analisis Jaringan</h2>
-<p class="card-desc">Langkah update repositori serta memasang nmap, curl, dan net-tools di perangkat Android.</p>
-</article>
-<article class="article-card" data-topic="network" onclick="location.href='artikel/kode-dial-android.html'">
-<div class="card-top"><span class="tag-net">● KODE JARINGAN</span><span style="color:var(--text-muted);">4 min</span></div>
-<h2 class="card-title">Daftar Kode Dial Rahasia Android untuk Cek Sinyal, Ping &amp; DNS</h2>
-<p class="card-desc">Mengakses menu Testing Info (*#*#4636#*#*) untuk mengunci jaringan 4G/5G dan mengecek kekuatan sinyal dBm.</p>
-</article>
-<article class="article-card" data-topic="hp" onclick="location.href='artikel/hapus-bloatware-adb.html'">
-<div class="card-top"><span class="tag-hp">● TUTORIAL HP</span><span style="color:var(--text-muted);">5 min</span></div>
-<h2 class="card-title">Menghapus Bloatware Sistem Android Menggunakan Wireless ADB</h2>
-<p class="card-desc">Membersihkan aplikasi bawaan tanpa akses root menggunakan Wireless Debugging dan perintah pm uninstall.</p>
-</article>
-<article class="article-card" data-topic="network" onclick="location.href='artikel/domain-cv-github-pages.html'">
-<div class="card-top"><span class="tag-net">● DOMAIN</span><span style="color:var(--text-muted);">3 min</span></div>
-<h2 class="card-title">Domain .cv di Cloudflare + Hosting GitHub Pages</h2>
-<p class="card-desc">Nameserver dari hola.cv ke Cloudflare, email routing, dan web gratis dengan HTTPS otomatis.</p>
+<article class="article-card" data-topic="termux" onclick="location.href='artikel/hp-web-server-termux.html'">
+<div class="card-top"><span class="tag-termux">● TERMUX</span><span style="color:var(--text-muted);">10 min</span></div>
+<h2 class="card-title">Cara Menjadikan HP Android sebagai Web Server dengan Termux</h2>
+<p class="card-desc">Panduan lengkap dari nol: pasang Termux, Apache/Nginx/PHP, buat halaman web, akses dari HP lain di WiFi yang sama, sampai online ke internet dengan Cloudflare Tunnel.</p>
 </article>
 </div>
 <div id="kosong">Tidak ada panduan yang cocok.</div>
@@ -121,5 +106,5 @@ document.getElementById('catalog-section').style.display='block'}
 function salin(btn){var teks=btn.closest('.code-block').querySelector('.code-body').textContent;
 if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)})}}
 </script>
-<script src="assets/app.js?v=11"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
+<script src="assets/app.js?v=12"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
 </html>
