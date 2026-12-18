@@ -1,38 +1,11 @@
 [
   {
-    "slug": "termux-dasar",
+    "slug": "hp-web-server-termux",
     "cat": "termux",
     "catlabel": "TERMUX",
-    "title": "Konfigurasi Dasar Termux & Instalasi Paket Analisis Jaringan",
-    "desc": "Langkah update repositori serta memasang nmap, curl, dan net-tools di perangkat Android.",
-    "date": "2026-12-18",
-    "read": "3 min"
-  },
-  {
-    "slug": "kode-dial-android",
-    "cat": "network",
-    "catlabel": "KODE JARINGAN",
-    "title": "Daftar Kode Dial Rahasia Android untuk Cek Sinyal, Ping & DNS",
-    "desc": "Mengakses menu Testing Info (*#*#4636#*#*) untuk mengunci jaringan 4G/5G dan mengecek kekuatan sinyal dBm.",
-    "date": "2026-12-18",
-    "read": "4 min"
-  },
-  {
-    "slug": "hapus-bloatware-adb",
-    "cat": "hp",
-    "catlabel": "TUTORIAL HP",
-    "title": "Menghapus Bloatware Sistem Android Menggunakan Wireless ADB",
-    "desc": "Membersihkan aplikasi bawaan tanpa akses root menggunakan Wireless Debugging dan perintah pm uninstall.",
-    "date": "2026-12-18",
-    "read": "5 min"
-  },
-  {
-    "slug": "domain-cv-github-pages",
-    "cat": "network",
-    "catlabel": "DOMAIN",
-    "title": "Domain .cv di Cloudflare + Hosting GitHub Pages",
-    "desc": "Nameserver dari hola.cv ke Cloudflare, email routing, dan web gratis dengan HTTPS otomatis.",
-    "date": "2026-12-18",
-    "read": "3 min"
+    "title": "Cara Menjadikan HP Android sebagai Web Server dengan Termux",
+    "desc": "Panduan lengkap dari nol: pasang Termux, Apache/Nginx/PHP, buat halaman web, akses dari HP lain di WiFi yang sama, sampai online ke internet dengan Cloudflare Tunnel.",
+    "date": "2026-12-19",
+    "read": "10 min"
   }
 ]
