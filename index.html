@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>NET.TOKYO // Termux, Jaringan &amp; Trik HP — saifoza.cv</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 <meta name="description" content="NET.TOKYO — panduan Termux, jaringan, dan trik HP oleh Sai, dibangun dari HP.">
 <meta property="og:type" content="website"><meta property="og:title" content="NET.TOKYO // Termux, Jaringan & Trik HP">
 <meta property="og:description" content="Panduan teknis ringkas: Termux, kode jaringan, optimalisasi Android.">
@@ -18,7 +18,7 @@
 <body><a class="skip-link" href="#main">Lewati ke konten</a><div id="progress"></div>
 <header class="navbar">
 <div class="nav-inner">
-<div class="brand"><span>NET<span style="color:#2979FF">.TOKYO</span></span></div>
+<div class="brand"><span>NET<span class="brand-dot">.TOKYO</span></span></div>
 <input type="text" class="search-input" id="searchInput" onkeyup="handleSearch()" placeholder="Cari tutorial...">
 </div>
 </header>
@@ -32,7 +32,7 @@
 <button class="menu-btn" data-topic="network" onclick="filterTopic('network',this)">Kode Jaringan</button>
 <button class="menu-btn" data-topic="hp" onclick="filterTopic('hp',this)">Tutorial &amp; Trik HP</button>
 </div>
-<div class="sidebar-title" style="margin-top:24px;">Tautan</div>
+<div class="sidebar-title sidebar-title-gap">Tautan</div>
 <div class="menu-list">
 <a class="menu-btn" href="https://mail.saifoza.cv">Ruang Email</a>
 <a class="menu-btn" href="https://github.com/saicore666">GitHub</a>
@@ -49,13 +49,13 @@
 
 <div id="catalog-section">
 <div class="hero-box">
-<span style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#111;margin-bottom:8px;display:block;">$ whoami — sai@saifoza.cv</span><h1>Dokumentasi Termux, Jaringan &amp; Android</h1>
+<span class="prompt">$ whoami — sai@saifoza.cv</span><h1>Dokumentasi Termux, Jaringan &amp; Android</h1>
 <p>Panduan teknis ringkas untuk konfigurasi jaringan, perintah terminal, dan optimalisasi sistem ponsel — oleh Sai, dibangun dari HP.</p>
 </div>
 
 <div class="articles-grid" id="cardsContainer">
 <article class="article-card" data-topic="termux" onclick="location.href='artikel/hp-web-server-termux.html'">
-<div class="card-top"><span class="tag-termux">● TERMUX</span><span style="color:#444;">10 min</span></div>
+<div class="card-top"><span class="tag-termux">● TERMUX</span><span class="muted">10 min</span></div>
 <h2 class="card-title">Cara Menjadikan HP Android sebagai Web Server dengan Termux</h2>
 <p class="card-desc">Panduan lengkap dari nol: pasang Termux, Apache/Nginx/PHP, buat halaman web, akses dari HP lain di WiFi yang sama, sampai online ke internet dengan Cloudflare Tunnel.</p>
 </article>
@@ -106,5 +106,5 @@ document.getElementById('catalog-section').style.display='block'}
 function salin(btn){var teks=btn.closest('.code-block').querySelector('.code-body').textContent;
 if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)})}}
 </script>
-<script src="assets/app.js?v=14"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
+<script src="assets/app.js?v=15"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
 </html>
