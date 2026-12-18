@@ -131,3 +131,11 @@ html[data-theme="light"] .hero-box p{color:#4F378B}
 .hero-box h1{font-size:1.3rem;font-weight:600}
 html[data-theme="light"] .hero-box{background:var(--bg-surface);color:var(--text-main)}
 html[data-theme="light"] .hero-box p{color:var(--text-muted)}
+
+/* judul postingan seragam */
+.card-title{font-size:1rem;font-weight:600;line-height:1.45;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-desc{min-height:4.5em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.articles-grid{align-items:stretch}
+.article-card{display:flex;flex-direction:column}
+.article-card .card-desc{flex:1}
+.doc-box h1,.reader-title{font-size:1.3rem;font-weight:600;line-height:1.4}
