@@ -1,130 +1,88 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>saifoza.cv — Blog Sai</title><meta name="description" content="Blog pribadi Sai: teknologi, domain, email, dan proyek dari HP.">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>saifoza.cv — Neo-Tokyo Bento Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:#0a0d16;color:#e8ebf5;min-height:100dvh}
+:root{--bg-main:#090D16;--bg-card:#111827;--bg-card-hover:#172033;--border-subtle:rgba(56,189,248,.18);--accent-cyan:#38BDF8;--accent-pink:#F472B6;--text-primary:#F1F5F9;--text-secondary:#94A3B8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:#05070B;color:var(--text-primary);font-family:'Inter',sans-serif;display:flex;justify-content:center;min-height:100vh}
 a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:20;background:rgba(10,13,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1e2438}
-.bar{max-width:680px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.logo{font-weight:800;font-size:19px}.logo span{color:#ff4d6d}
-.badge{font-size:11px;color:#9fb0d8;border:1px solid #2a3352;border-radius:999px;padding:3px 10px}
-.burger{margin-left:auto;background:#141a2e;border:1px solid #2a3352;color:#e8ebf5;border-radius:12px;width:42px;height:42px;font-size:19px;cursor:pointer}
-nav.menu{max-width:680px;margin:0 auto;padding:0 16px 14px;display:none;grid-template-columns:1fr 1fr;gap:8px}
-nav.menu.open{display:grid}
-nav.menu a{background:#141a2e;border:1px solid #232b47;border-radius:16px;padding:14px;font-weight:700;font-size:14px}
-nav.menu a small{display:block;color:#8ea0c9;font-weight:500;margin-top:3px;font-size:12px}
-main{max-width:680px;margin:0 auto;padding:16px 16px 110px}
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:#12172a;border:1px solid #202842;border-radius:22px;padding:20px;min-height:120px}
-.tile.big{grid-column:span 2;background:linear-gradient(150deg,#1a2145,#101426);padding:26px 22px}
-.tile.pink{background:linear-gradient(150deg,#3a1530,#1c1026);border-color:#4a2340}
-.tile.cyan{background:linear-gradient(150deg,#0e2a38,#0d1626);border-color:#1d4457}
-.tile .ico{font-size:26px;margin-bottom:10px}
-.tile h3{margin:0 0 6px;font-size:16px;line-height:1.4}
-.tile p{margin:0;color:#a3b0d4;font-size:13px;line-height:1.6}
-.kicker{color:#ff4d6d;font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
-h1{margin:0 0 10px;font-size:28px;line-height:1.25}
-.hero-p{margin:0 0 18px;color:#aebadd;line-height:1.65;font-size:15px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{background:#ff4d6d;color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;font-size:14px}
-.btn.alt{background:#141a2e;border:1px solid #2a3352;color:#e8ebf5}
-.search{display:flex;gap:8px;margin:16px 0}
-.search input{flex:1;background:#12172a;border:1px solid #232b47;border-radius:999px;padding:13px 18px;color:#e8ebf5;font-size:15px;outline:none}
-.search button{background:#2a3352;color:#fff;border:0;border-radius:999px;padding:0 20px;font-weight:800;cursor:pointer}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
-.chip{flex:0 0 auto;background:#141a2e;border:1px solid #2a3352;color:#c6d0ee;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
-.chip.on{background:#ff4d6d;border-color:#ff4d6d;color:#fff}
-h2{font-size:19px;margin:22px 0 12px}
-.post{background:#12172a;border:1px solid #202842;border-radius:22px;padding:20px}
-.post .cat{color:#ff4d6d;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.post h3{margin:8px 0;font-size:17px;line-height:1.4}
-.post p{margin:0 0 12px;color:#a3b0d4;font-size:14px;line-height:1.65}
-.meta{font-size:12px;color:#7e8db8;display:flex;gap:12px;flex-wrap:wrap}
-.read{color:#8ecbff;font-weight:800;font-size:13px}
-#daftar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#daftar .post:first-child{grid-column:span 2}
-@media(max-width:480px){#daftar{grid-template-columns:1fr}#daftar .post:first-child{grid-column:span 1}}
-.about,.newsletter{background:#12172a;border:1px solid #202842;border-radius:22px;padding:22px;margin-top:12px}
-.about p,.newsletter p{color:#a3b0d4;line-height:1.65;font-size:14px}
-.newsletter form{display:flex;gap:8px;margin-top:12px}
-.newsletter input{flex:1;background:#0d1120;border:1px solid #232b47;border-radius:999px;padding:12px 16px;color:#e8ebf5;outline:none}
-.newsletter button{background:#ff4d6d;color:#fff;border:0;border-radius:999px;padding:0 20px;font-weight:800;cursor:pointer}
-footer{max-width:680px;margin:0 auto;padding:0 16px 120px;color:#7e8db8;font-size:13px;text-align:center;line-height:1.8}
-.tabbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:rgba(18,23,42,.94);backdrop-filter:blur(10px);border:1px solid #2a3352;border-radius:20px;display:flex;justify-content:space-around;padding:10px 4px;max-width:656px;margin:0 auto}
-.tabbar a{text-align:center;font-size:11px;font-weight:700;color:#9fb0d8;padding:2px 8px}
-.tabbar a b{display:block;font-size:19px;margin-bottom:2px}
-.tabbar a.on{color:#ff4d6d}
-#kosong{display:none;text-align:center;color:#7e8db8;padding:26px 0}
-</style></head><body>
-<header><div class="bar">
-<div class="logo">saifoza<span>.cv</span></div><div class="badge">blog</div>
-<button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
-</div>
-<nav class="menu" id="menu">
-<a href="#beranda">🏠 Beranda <small>halaman utama</small></a>
-<a href="#artikel">📰 Artikel <small>tulisan terbaru</small></a>
-<a href="#kategori">🗂 Kategori <small>topik blog</small></a>
-<a href="#tentang">👤 Tentang <small>siapa Sai</small></a>
-<a href="https://mail.saifoza.cv">💌 Ruang Email <small>mail.saifoza.cv</small></a>
-<a href="https://github.com/saicore666">🐙 GitHub <small>@saicore666</small></a>
-</nav></header>
-
-<main id="beranda">
-<div class="bento">
-<section class="tile big">
-<div class="kicker">Neo-Tokyo · Bento</div>
-<h1>Blog Sai, dibangun dari HP 🌃</h1>
-<p class="hero-p">Catatan teknologi, domain .cv, email tanpa Gmail, dan proyek-proyek kecil yang kubangun langsung dari ponsel.</p>
-<div class="btns"><a class="btn" href="#artikel">Baca artikel</a><a class="btn alt" href="#tentang">Tentang saya</a></div>
+.mobile-shell{width:100%;max-width:430px;background-color:var(--bg-main);min-height:100vh;padding:20px 16px 95px;position:relative;border-left:1px solid #1E293B;border-right:1px solid #1E293B}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.05rem;letter-spacing:-.5px}
+.brand span{color:var(--accent-cyan)}
+.jp-badge{font-size:.7rem;padding:3px 8px;border-radius:99px;background:rgba(56,189,248,.1);color:var(--accent-cyan);border:1px solid var(--border-subtle);font-family:'JetBrains Mono',monospace}
+.bento-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.bento-card{background-color:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:16px;position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease;display:block}
+.bento-card:active{transform:scale(.98)}
+.span-2{grid-column:span 2}
+.watermark{position:absolute;right:12px;bottom:6px;font-size:2.2rem;font-weight:700;color:rgba(255,255,255,.03);pointer-events:none;user-select:none}
+.profile-box{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#111827 0%,#161E31 100%)}
+.avatar{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-pink));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;color:#090D16;flex-shrink:0}
+.profile-info h1{font-size:1rem;margin-bottom:4px}
+.profile-info p{font-size:.8rem;color:var(--text-secondary);line-height:1.4}
+.widget-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-secondary);text-transform:uppercase;margin-bottom:8px;display:block}
+.widget-title{font-size:.95rem;font-weight:600;color:var(--text-primary)}
+.status-dot{display:inline-block;width:8px;height:8px;background-color:var(--accent-pink);border-radius:50%;margin-right:6px;box-shadow:0 0 8px var(--accent-pink)}
+.featured-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent-pink);background:rgba(244,114,182,.12);padding:4px 10px;border-radius:8px;margin-bottom:10px}
+.article-title{font-size:1.05rem;font-weight:700;line-height:1.4;margin-bottom:8px}
+.article-excerpt{font-size:.85rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px}
+.article-meta{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent-cyan)}
+.section-header{margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--text-secondary);font-family:'JetBrains Mono',monospace}
+.post-item{display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.post-item:hover{background-color:var(--bg-card-hover);border-color:var(--accent-cyan)}
+.post-top{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-secondary)}
+.post-cat{color:var(--accent-cyan)}
+.bottom-nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;background:rgba(17,24,39,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border-subtle);border-radius:22px;display:flex;justify-content:space-around;padding:12px 8px;box-shadow:0 10px 25px rgba(0,0,0,.5);z-index:20}
+.nav-btn{background:none;border:none;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.nav-btn.active{color:var(--accent-cyan);font-weight:700}
+</style>
+</head>
+<body>
+<div class="mobile-shell">
+<header class="top-bar">
+<div class="brand">SAIFOZA<span>.CV</span></div>
+<div class="jp-badge">深夜モード // 01</div>
+</header>
+<main class="bento-grid">
+<section class="bento-card span-2 profile-box">
+<div class="avatar">S</div>
+<div class="profile-info"><h1>Catatan Malam Sai</h1><p>Jurnal pribadi seputar teknologi web, domain .cv, dan cerita tengah malam — dibangun dari HP.</p></div>
+<div class="watermark">ネオ東京</div>
 </section>
-<a class="tile pink" href="https://mail.saifoza.cv"><div class="ico">💌</div><h3>Ruang Email</h3><p>mail.saifoza.cv — terima email tanpa Gmail.</p></a>
-<a class="tile cyan" href="https://github.com/saicore666"><div class="ico">🐙</div><h3>GitHub</h3><p>@saicore666 — repo dan proyek.</p></a>
-<div class="tile"><div class="ico">🌐</div><h3>Domain .cv</h3><p>ksatria.cv &amp; saifoza.cv, DNS Cloudflare.</p></div>
-<div class="tile"><div class="ico">📱</div><h3>100% dari HP</h3><p>Tanpa PC, semua dibangun dari ponsel.</p></div>
-</div>
-
-<div class="search"><input id="q" type="search" placeholder="🔎 Cari artikel…" oninput="cari()"><button onclick="cari()">Cari</button></div>
-
-<div class="chips" id="kategori">
-<button class="chip on" onclick="filterCat(this,'semua')">Semua</button>
-<button class="chip" onclick="filterCat(this,'teknologi')">Teknologi</button>
-<button class="chip" onclick="filterCat(this,'domain')">Domain</button>
-<button class="chip" onclick="filterCat(this,'email')">Email</button>
-<button class="chip" onclick="filterCat(this,'proyek')">Proyek</button>
-</div>
-
-<h2 id="artikel">Artikel terbaru</h2>
-<div id="daftar">
-<article class="post" data-cat="domain"><div class="cat">Domain</div><h3>saifoza.cv: domain .cv pertamaku, DNS di Cloudflare</h3><p>Kenapa .cv tidak bisa transfer ke Cloudflare Registrar, dan bagaimana nameserver-nya tetap bisa dipindah dari hola.cv.</p><div class="meta"><span>📅 18 Des 2026</span><span>⏱ 3 menit</span><a class="read" href="#artikel">Baca →</a></div></article>
-<article class="post" data-cat="email"><div class="cat">Email</div><h3>Ruang Email CV: terima email tanpa Gmail</h3><p>Cloudflare Email Routing + Worker jadi kotak masuk sendiri di mail.saifoza.cv, lengkap dengan tombol buat alamat dan email acak.</p><div class="meta"><span>📅 18 Des 2026</span><span>⏱ 4 menit</span><a class="read" href="#artikel">Baca →</a></div></article>
-<article class="post" data-cat="teknologi"><div class="cat">Teknologi</div><h3>Blog ini dihosting gratis di GitHub Pages</h3><p>Repo saicore666/web-saifoza, domain sendiri, HTTPS otomatis. Edit kode, 1–2 menit kemudian tampilan berubah.</p><div class="meta"><span>📅 18 Des 2026</span><span>⏱ 2 menit</span><a class="read" href="#artikel">Baca →</a></div></article>
-<article class="post" data-cat="proyek"><div class="cat">Proyek</div><h3>Membangun dari HP: tanpa PC, tetap jalan</h3><p>Android, browser, dan sedikit keberanian. Semua proyek di blog ini dibuat dan dirawat dari ponsel.</p><div class="meta"><span>📅 18 Des 2026</span><span>⏱ 3 menit</span><a class="read" href="#artikel">Baca →</a></div></article>
-</div>
-<div id="kosong">Tidak ada artikel yang cocok 😴</div>
-
-<section class="about" id="tentang"><h2 style="margin-top:0">👤 Tentang Sai</h2>
-<p>Halo, saya Sai. Saya suka membangun hal-hal kecil yang berguna: web, email di domain sendiri, dan aplikasi Android — semuanya dari HP.</p>
-<div class="btns"><a class="btn alt" href="https://github.com/saicore666">GitHub</a><a class="btn alt" href="https://mail.saifoza.cv">Ruang Email</a></div></section>
-
-<section class="newsletter"><h2 style="margin-top:0">📬 Ikuti blog ini</h2>
-<p>Masukkan email untuk kabar artikel baru. (Formulir contoh — belum tersambung ke layanan newsletter.)</p>
-<form onsubmit="event.preventDefault();this.innerHTML='<b style=color:#8ecbff>Terima kasih sudah mendaftar! 🎉</b>'"><input type="email" required placeholder="email@kamu.com"><button>Daftar</button></form></section>
+<section class="bento-card">
+<span class="widget-label">// Topik</span>
+<div class="widget-title">4 Artikel</div>
+<div style="font-size:.75rem;color:var(--accent-cyan);margin-top:4px;">Tech &amp; Domain</div>
+<div class="watermark">記事</div>
+</section>
+<a class="bento-card" href="https://mail.saifoza.cv">
+<span class="widget-label">// Email</span>
+<div class="widget-title"><span class="status-dot"></span>Ruang Email</div>
+<div style="font-size:.75rem;color:var(--text-secondary);margin-top:4px;">mail.saifoza.cv</div>
+<div class="watermark">音楽</div>
+</a>
+<article class="bento-card span-2">
+<span class="featured-tag">★ PILIHAN EDITOR</span>
+<h2 class="article-title">Mengapa Estetika Kota Malam di Anime Terasa Begitu Menenangkan?</h2>
+<p class="article-excerpt">Membahas penggunaan palet warna biru gelap, pencahayaan lampu jalan, dan suasana sunyi dalam karya animasi modern.</p>
+<div class="article-meta"><span>#AESTHETIC</span><span>5 MENIT BACA →</span></div>
+</article>
 </main>
-
-<footer>© 2026 Sai · saifoza.cv<br>Bento Grid + Neo-Tokyo Dark · GitHub Pages</footer>
-
-<nav class="tabbar">
-<a class="on" href="#beranda"><b>🏠</b>Beranda</a>
-<a href="#artikel"><b>📰</b>Artikel</a>
-<a href="#kategori"><b>🗂</b>Kategori</a>
-<a href="https://mail.saifoza.cv"><b>💌</b>Email</a>
-<a href="#tentang"><b>👤</b>Tentang</a>
+<div class="section-header"><span>TULISAN TERBARU</span><span>[03]</span></div>
+<section class="bento-grid" id="arsip">
+<article class="bento-card span-2 post-item"><div class="post-top"><span class="post-cat">#TECH-NOTES</span><span>18 DES 2026</span></div><h3 class="widget-title">Membangun Antarmuka Mobile Dark Mode yang Ramah di Mata</h3></article>
+<article class="bento-card span-2 post-item"><div class="post-top"><span class="post-cat">#DOMAIN</span><span>18 DES 2026</span></div><h3 class="widget-title">saifoza.cv: Domain .cv, DNS Cloudflare, Hosting GitHub Pages</h3></article>
+<article class="bento-card span-2 post-item"><div class="post-top"><span class="post-cat">#EMAIL</span><span>18 DES 2026</span></div><h3 class="widget-title">Ruang Email CV: Terima Email Tanpa Gmail</h3></article>
+</section>
+<nav class="bottom-nav">
+<a class="nav-btn active" href="#"><span>⌂</span><span>Beranda</span></a>
+<a class="nav-btn" href="#arsip"><span>▤</span><span>Arsip</span></a>
+<a class="nav-btn" href="https://mail.saifoza.cv"><span>✉</span><span>Pesan</span></a>
 </nav>
-
-<script>
-let kat='semua';
-function tampil(){let q=document.getElementById('q').value.toLowerCase(),n=0;
-document.querySelectorAll('.post').forEach(p=>{let ok=(kat==='semua'||p.dataset.cat===kat)&&p.textContent.toLowerCase().includes(q);p.style.display=ok?'':'none';if(ok)n++});
-document.getElementById('kosong').style.display=n?'none':'block'}
-function cari(){tampil()}
-function filterCat(el,k){kat=k;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');tampil()}
-</script></body></html>
+</div>
+</body>
+</html>
