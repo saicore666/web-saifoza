@@ -99,3 +99,9 @@ footer{text-align:center;padding:26px 18px 40px;color:var(--muted)}
 .category-list .tab-pill{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%}
 .card-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border:2.5px solid var(--ink);display:block;margin-bottom:14px;background:#fff}
 @media (max-width:820px){.sidebar{display:block;position:static}.layout-wrapper{grid-template-columns:1fr}}
+/* perbaikan sidebar + thumbnail kotak kanan judul */
+@media (max-width:820px){.sidebar{position:static;top:auto;width:100%}}
+.card-head{display:flex;gap:14px;align-items:flex-start}
+.card-head .card-main{flex:1;min-width:0}
+.card-thumb{width:96px;height:96px;aspect-ratio:1;flex:0 0 96px;margin-bottom:0}
+@media (max-width:480px){.card-thumb{width:76px;height:76px;flex-basis:76px}}
