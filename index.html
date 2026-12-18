@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NET.TOKYO // Termux, Jaringan &amp; Trik HP — saifoza.cv</title>
+<title>SAI FOZA // Termux, Jaringan &amp; Trik HP — saifoza.cv</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=15">
-<meta name="description" content="NET.TOKYO — panduan Termux, jaringan, dan trik HP oleh Sai, dibangun dari HP.">
-<meta property="og:type" content="website"><meta property="og:title" content="NET.TOKYO // Termux, Jaringan & Trik HP">
+<link rel="stylesheet" href="assets/style.css?v=16">
+<meta name="description" content="SAI FOZA — panduan Termux, jaringan, dan trik HP oleh Sai, dibangun dari HP.">
+<meta property="og:type" content="website"><meta property="og:title" content="SAI FOZA // Termux, Jaringan & Trik HP">
 <meta property="og:description" content="Panduan teknis ringkas: Termux, kode jaringan, optimalisasi Android.">
 <meta property="og:image" content="https://saifoza.cv/assets/og.svg"><meta property="og:url" content="https://saifoza.cv/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="NET.TOKYO" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="SAI FOZA" href="feed.xml">
 <link rel="icon" href="assets/og.svg">
 <link rel="canonical" href="https://saifoza.cv/">
 </head>
 <body><a class="skip-link" href="#main">Lewati ke konten</a><div id="progress"></div>
 <header class="navbar">
 <div class="nav-inner">
-<div class="brand"><span>NET<span class="brand-dot">.TOKYO</span></span></div>
+<div class="brand"><span>SAI<span class="brand-dot"> FOZA</span></span></div>
 <input type="text" class="search-input" id="searchInput" onkeyup="handleSearch()" placeholder="Cari tutorial...">
 </div>
 </header>
@@ -103,8 +103,26 @@ document.getElementById('catalog-section').style.display='none';
 document.getElementById('reader-section').style.display='block';window.scrollTo(0,0)}
 function closeDoc(){document.getElementById('reader-section').style.display='none';
 document.getElementById('catalog-section').style.display='block'}
+var postinganAdmin={};
+fetch('https://admin.saifoza.cv/api/posts').then(function(r){return r.json()}).then(function(list){
+var grid=document.getElementById('cardsContainer');
+list.forEach(function(p){postinganAdmin[p.slug]=p;
+var tag=p.cat==='termux'?'tag-termux':(p.cat==='hp'?'tag-hp':'tag-net');
+var el=document.createElement('article');el.className='article-card';el.dataset.topic=p.cat;
+el.onclick=function(){openAdmin(p.slug)};
+el.innerHTML='<div class="card-top"><span class="'+tag+'">● '+p.catlabel+'</span><span class="muted">'+p.read+'</span></div><h2 class="card-title"></h2><p class="card-desc"></p>';
+el.querySelector('.card-title').textContent=p.title;el.querySelector('.card-desc').textContent=p.desc;
+grid.insertBefore(el,grid.firstChild)});
+tampil()}).catch(function(){});
+function openAdmin(slug){var p=postinganAdmin[slug];if(!p)return;
+document.getElementById('doc-content').innerHTML='<span class="tag-termux">● '+p.catlabel+'</span><h1></h1><p class="muted">'+p.date+' · '+p.read+' baca · oleh Sai</p>'+p.body;
+document.querySelector('#doc-content h1').textContent=p.title;
+var toc='';document.querySelectorAll('#doc-content h2').forEach(function(h){toc+='<p>'+h.textContent+'</p>'});
+document.getElementById('toc-list').innerHTML=toc;
+document.getElementById('catalog-section').style.display='none';
+document.getElementById('reader-section').style.display='block';window.scrollTo(0,0)}
 function salin(btn){var teks=btn.closest('.code-block').querySelector('.code-body').textContent;
 if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)})}}
 </script>
-<script src="assets/app.js?v=15"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
+<script src="assets/app.js?v=16"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
 </html>
