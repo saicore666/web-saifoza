@@ -65,3 +65,31 @@ html[data-theme="light"] .hero-box{background:linear-gradient(135deg,#FFFFFF,#E8
 .share-btn{background:var(--bg-surface);border:1px solid var(--border);color:var(--accent-blue);border-radius:10px;padding:10px 16px;font-family:'JetBrains Mono',monospace;font-size:.8rem;cursor:pointer;min-height:44px}
 :focus-visible{outline:2px solid var(--accent-blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* === Manga Brutal Dark (pilihan Sai) === */
+:root{--bg-main:#0B0B0E;--bg-surface:#16161D;--bg-surface-hover:#1E1E28;--bg-code:#050507;--border:#F8FAFC;--accent-green:#4ADE80;--accent-blue:#22D3EE;--accent-amber:#F43F5E;--text-main:#F8FAFC;--text-muted:#CBD5E1}
+body{background-image:radial-gradient(rgba(248,250,252,.08) 1px,transparent 1px);background-size:14px 14px;font-family:'Space Grotesk','Inter',sans-serif}
+.navbar{background-color:rgba(11,11,14,.92);border-bottom:2.5px solid #F8FAFC}
+.brand{font-family:'Space Mono',monospace;text-transform:uppercase}
+.search-input,.theme-btn{border:2px solid #F8FAFC;border-radius:0;box-shadow:3px 3px 0 #FACC15}
+.sidebar,.toc-box,.hero-box,.article-card,.doc-box{border:2.5px solid #F8FAFC;border-radius:0;box-shadow:4px 4px 0 #F8FAFC}
+.hero-box{background:#FACC15;color:#0B0B0E;box-shadow:5px 5px 0 #F43F5E;border-color:#0B0B0E}
+.hero-box p{color:#27272A}
+.hero-box h1{text-transform:uppercase;letter-spacing:-.5px}
+.article-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #F8FAFC}
+.article-card:hover{border-color:#F8FAFC;background-color:var(--bg-surface-hover);transform:translate(-1px,-1px);box-shadow:6px 6px 0 #22D3EE}
+.cover{border:2px solid #F8FAFC;border-radius:0}
+.tag-termux,.tag-net,.tag-hp{border:1.5px solid #F8FAFC;border-radius:0;font-weight:700}
+.tag-termux{color:#0B0B0E;background:#4ADE80}.tag-net{color:#0B0B0E;background:#22D3EE}.tag-hp{color:#F8FAFC;background:#F43F5E}
+.menu-btn,.tab-pill{border-radius:0;font-family:'Space Mono',monospace}
+.menu-btn.active{background:#FACC15;color:#0B0B0E;font-weight:700}
+.tab-pill{border:2px solid #F8FAFC}
+.tab-pill.active{background:#FACC15;border-color:#F8FAFC;color:#0B0B0E}
+.back-btn,.share-btn{border:2px solid #F8FAFC;border-radius:0;box-shadow:3px 3px 0 #FACC15;color:var(--text-main);font-family:'Space Mono',monospace}
+.code-block{border:2px solid #F8FAFC;border-radius:0}
+.code-head{background:#27272A}
+.copy-btn{background:#FACC15;color:#0B0B0E;border:1.5px solid #0B0B0E;border-radius:0;font-weight:700}
+.sidebar-title{color:#FACC15}
+html[data-theme="light"]{--bg-main:#FFF7E0;--bg-surface:#FFFFFF;--bg-surface-hover:#FFF1C2;--border:#0B0B0E;--text-main:#0B0B0E;--text-muted:#3F3F46}
+html[data-theme="light"] .sidebar,html[data-theme="light"] .toc-box,html[data-theme="light"] .article-card,html[data-theme="light"] .doc-box{border-color:#0B0B0E;box-shadow:4px 4px 0 #0B0B0E}
+html[data-theme="light"] .navbar{background-color:rgba(255,247,224,.94);border-bottom-color:#0B0B0E}
