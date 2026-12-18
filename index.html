@@ -3,121 +3,123 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>saifoza.cv — NetTerm Docs: Termux, Jaringan &amp; HP</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<title>saifoza.cv — Blog Sai</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Google+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg-body:#050506;--bg-main:#0A0A0B;--bg-card:#121215;--bg-code:#08080A;--border-color:#27272A;--accent-green:#10B981;--accent-blue:#3B82F6;--accent-amber:#F59E0B;--text-primary:#FAFAFA;--text-secondary:#A1A1AA}
+:root{
+--md-sys-color-background:#141218;--md-sys-color-on-background:#E6E0E9;
+--md-sys-color-surface:#141218;--md-sys-color-surface-container:#211F26;--md-sys-color-surface-container-high:#2B2930;
+--md-sys-color-on-surface:#E6E0E9;--md-sys-color-on-surface-variant:#CAC4D0;
+--md-sys-color-primary:#D0BCFF;--md-sys-color-on-primary:#381E72;--md-sys-color-primary-container:#4F378B;--md-sys-color-on-primary-container:#EADDFF;
+--md-sys-color-secondary-container:#4A4458;--md-sys-color-on-secondary-container:#E8DEF8;
+--md-sys-color-tertiary-container:#633B48;--md-sys-color-on-tertiary-container:#FFD8E4;
+--md-sys-color-outline-variant:#49454F}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background-color:var(--bg-body);color:var(--text-primary);font-family:'Inter',sans-serif;display:flex;justify-content:center;min-height:100vh}
+body{background:var(--md-sys-color-background);color:var(--md-sys-color-on-background);font-family:Roboto,system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh}
 a{color:inherit;text-decoration:none}
-.mobile-container{width:100%;max-width:430px;background-color:var(--bg-main);min-height:100vh;padding:18px 16px 90px;border-left:1px solid var(--border-color);border-right:1px solid var(--border-color)}
-.header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border-color);margin-bottom:16px}
-.logo{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:8px}
-.logo-dot{width:8px;height:8px;background-color:var(--accent-green);border-radius:50%}
-.version-badge{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-secondary);background:var(--bg-card);border:1px solid var(--border-color);padding:3px 8px;border-radius:6px}
-.search-box{width:100%;background-color:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;color:var(--text-primary);font-family:'Inter',sans-serif;font-size:.85rem;margin-bottom:14px;outline:none}
-.search-box:focus{border-color:var(--accent-blue)}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-.stat-card{background-color:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:12px;display:block}
-.stat-label{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text-secondary);margin-bottom:4px;display:block}
-.stat-val{font-size:.95rem;font-weight:600}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab-btn{background-color:var(--bg-card);border:1px solid var(--border-color);color:var(--text-secondary);font-size:.78rem;font-weight:500;padding:6px 12px;border-radius:8px;white-space:nowrap;cursor:pointer}
-.tab-btn.active{background-color:var(--text-primary);color:var(--bg-main);border-color:var(--text-primary);font-weight:600}
-.article-list{display:flex;flex-direction:column;gap:10px}
-.card{background-color:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .15s ease}
-.card:hover{border-color:#52525B}
-.card-meta{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.68rem;margin-bottom:8px}
-.cat-termux{color:var(--accent-green)}.cat-net{color:var(--accent-blue)}.cat-hp{color:var(--accent-amber)}
-.card-title{font-size:.95rem;font-weight:600;line-height:1.4;margin-bottom:6px}
-.card-desc{font-size:.8rem;color:var(--text-secondary);line-height:1.45}
-#reader-view{display:none}
-.btn-back{background-color:var(--bg-card);border:1px solid var(--border-color);color:var(--text-primary);font-size:.8rem;padding:7px 12px;border-radius:8px;margin-bottom:16px;cursor:pointer}
-.reader-title{font-size:1.15rem;line-height:1.4;margin-bottom:10px}
-.reader-text{font-size:.88rem;color:var(--text-secondary);line-height:1.65;margin-bottom:12px}
-.terminal-box{background-color:var(--bg-code);border:1px solid var(--border-color);border-radius:10px;margin:14px 0;overflow:hidden}
-.terminal-top{background-color:#18181B;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-secondary);border-bottom:1px solid var(--border-color)}
-.copy-btn{background-color:#27272A;color:var(--text-primary);border:none;padding:3px 8px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.68rem;cursor:pointer}
-.terminal-code{padding:12px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent-green);line-height:1.5;overflow-x:auto;white-space:pre}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background-color:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-top:1px solid var(--border-color);display:flex;justify-content:space-around;padding:12px 0;z-index:20}
-.nav-item{background:none;border:none;color:var(--text-secondary);font-size:.78rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif}
-.nav-item.active{color:var(--text-primary);font-weight:600}
-#kosong{display:none;text-align:center;color:var(--text-secondary);padding:24px 0;font-size:.85rem}
+.shell{width:100%;max-width:430px;min-height:100vh;padding:0 16px 110px}
+.top-app-bar{position:sticky;top:0;background:var(--md-sys-color-surface);padding:18px 4px 12px;display:flex;align-items:center;gap:12px;z-index:10}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px}
+.top-app-bar h1{font-family:'Google Sans',Roboto,sans-serif;font-size:20px;font-weight:500}
+.top-app-bar small{display:block;font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-top:2px}
+.icon-btn{margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--md-sys-color-surface-container-high);border:none;color:var(--md-sys-color-on-surface);font-size:19px;cursor:pointer}
+.search{margin:8px 0 16px;background:var(--md-sys-color-surface-container-high);border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 18px;height:56px}
+.search span{color:var(--md-sys-color-on-surface-variant)}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--md-sys-color-on-surface);font-size:16px;font-family:Roboto,sans-serif}
+.search input::placeholder{color:var(--md-sys-color-on-surface-variant)}
+.hero{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);border-radius:28px;padding:24px;margin-bottom:14px}
+.hero .label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.hero h2{font-family:'Google Sans',Roboto,sans-serif;font-size:26px;line-height:1.25;font-weight:500;margin-bottom:10px}
+.hero p{font-size:14px;line-height:1.6;opacity:.92;margin-bottom:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-filled{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px}
+.btn-tonal{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.tile{border-radius:24px;padding:18px;background:var(--md-sys-color-surface-container);display:block}
+.tile.tertiary{background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
+.tile .ico{font-size:24px;margin-bottom:10px}
+.tile h3{font-size:15px;font-weight:500;margin-bottom:4px}
+.tile p{font-size:12.5px;color:var(--md-sys-color-on-surface-variant);line-height:1.5}
+.tile.tertiary p{color:inherit;opacity:.85}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--md-sys-color-outline-variant);background:none;color:var(--md-sys-color-on-surface-variant);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;cursor:pointer;font-family:Roboto,sans-serif}
+.chip.on{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);border-color:transparent}
+.section{font-family:'Google Sans',Roboto,sans-serif;font-size:18px;font-weight:500;margin:10px 0 12px}
+.card{background:var(--md-sys-color-surface-container);border-radius:24px;padding:20px;margin-bottom:12px}
+.card .cat{display:inline-block;background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:12px}
+.card h3{font-size:18px;font-weight:500;line-height:1.4;margin-bottom:8px}
+.card p{font-size:14px;color:var(--md-sys-color-on-surface-variant);line-height:1.6;margin-bottom:14px}
+.meta{display:flex;gap:14px;font-size:12.5px;color:var(--md-sys-color-on-surface-variant);align-items:center}
+.meta .read{margin-left:auto;color:var(--md-sys-color-primary);font-weight:700}
+.fab{position:fixed;right:18px;bottom:104px;width:60px;height:60px;border-radius:18px;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:20}
+.nav-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--md-sys-color-surface-container);display:flex;justify-content:space-around;padding:10px 6px 14px;z-index:20}
+.nav-item{text-align:center;font-size:12px;font-weight:500;color:var(--md-sys-color-on-surface-variant);padding:2px 10px}
+.nav-item .pill{display:flex;align-items:center;justify-content:center;width:56px;height:32px;border-radius:999px;font-size:19px;margin:0 auto 4px}
+.nav-item.active{color:var(--md-sys-color-on-surface)}
+.nav-item.active .pill{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+#kosong{display:none;text-align:center;color:var(--md-sys-color-on-surface-variant);padding:24px 0}
+footer{text-align:center;color:var(--md-sys-color-on-surface-variant);font-size:12.5px;padding:18px 0 6px;line-height:1.7}
 </style>
 </head>
 <body>
-<div class="mobile-container">
-<header class="header">
-<div class="logo"><span class="logo-dot"></span><span>saifoza.cv · NetTerm</span></div>
-<span class="version-badge">CLI &amp; Mobile</span>
+<div class="shell">
+<header class="top-app-bar">
+<div class="avatar">S</div>
+<div><h1>saifoza.cv</h1><small>Blog Sai · dibangun dari HP</small></div>
+<a class="icon-btn" href="https://github.com/saicore666" style="display:flex;align-items:center;justify-content:center" aria-label="GitHub">🐙</a>
 </header>
 
-<div id="list-view">
-<input type="text" class="search-box" id="searchInput" onkeyup="searchArticles()" placeholder="Cari perintah, kode jaringan, atau trik HP...">
-<div class="grid-2">
-<div class="stat-card"><span class="stat-label">TERMUX &amp; BASH</span><div class="stat-val" style="color:var(--accent-green);">14 Panduan</div></div>
-<div class="stat-card"><span class="stat-label">JARINGAN &amp; HP</span><div class="stat-val" style="color:var(--accent-blue);">19 Panduan</div></div>
-</div>
-<div class="tabs">
-<button class="tab-btn active" onclick="filterCat('all',this)">Semua</button>
-<button class="tab-btn" onclick="filterCat('termux',this)">Termux</button>
-<button class="tab-btn" onclick="filterCat('network',this)">Kode Jaringan</button>
-<button class="tab-btn" onclick="filterCat('hp',this)">Tutorial HP</button>
-</div>
-<div class="article-list" id="articleList">
-<article class="card" data-cat="termux" onclick="showReader('termux')">
-<div class="card-meta"><span class="cat-termux">● TERMUX</span><span style="color:var(--text-secondary);">3 min read</span></div>
-<h2 class="card-title">Konfigurasi Dasar Termux &amp; Instalasi Paket Analisis Jaringan</h2>
-<p class="card-desc">Langkah update repositori serta memasang nmap, curl, dan net-tools di perangkat Android.</p>
-</article>
-<article class="card" data-cat="network" onclick="showReader('network')">
-<div class="card-meta"><span class="cat-net">● KODE JARINGAN</span><span style="color:var(--text-secondary);">4 min read</span></div>
-<h2 class="card-title">Daftar Kode Dial Rahasia Android untuk Cek Sinyal, Ping &amp; DNS</h2>
-<p class="card-desc">Mengakses menu Testing Info (*#*#4636#*#*) untuk mengunci jaringan 4G/5G dan mengecek kekuatan sinyal dBm.</p>
-</article>
-<article class="card" data-cat="hp" onclick="showReader('hp')">
-<div class="card-meta"><span class="cat-hp">● TUTORIAL HP</span><span style="color:var(--text-secondary);">5 min read</span></div>
-<h2 class="card-title">Menghapus Bloatware Sistem Android Menggunakan Wireless ADB</h2>
-<p class="card-desc">Membersihkan aplikasi bawaan tanpa akses root menggunakan fitur Wireless Debugging dan perintah pm uninstall.</p>
-</article>
-</div>
-<div id="kosong">Tidak ada panduan yang cocok.</div>
+<div class="search"><span>🔍</span><input id="q" type="search" placeholder="Cari artikel" oninput="tampil()"></div>
+
+<section class="hero">
+<div class="label">Material You · Dark</div>
+<h2>Catatan teknologi dari ponsel</h2>
+<p>Domain .cv, email tanpa Gmail, Termux, dan proyek kecil yang kubangun langsung dari HP.</p>
+<div class="btns"><a class="btn-filled" href="#artikel">Baca artikel</a><a class="btn-tonal" href="https://mail.saifoza.cv">Ruang Email</a></div>
+</section>
+
+<div class="grid2">
+<a class="tile tertiary" href="https://mail.saifoza.cv"><div class="ico">💌</div><h3>Ruang Email</h3><p>mail.saifoza.cv — tanpa Gmail</p></a>
+<a class="tile" href="https://github.com/saicore666"><div class="ico">🐙</div><h3>GitHub</h3><p>@saicore666</p></a>
+<div class="tile"><div class="ico">🌐</div><h3>Domain .cv</h3><p>ksatria.cv &amp; saifoza.cv</p></div>
+<div class="tile"><div class="ico">📱</div><h3>100% dari HP</h3><p>Tanpa PC, tetap jalan</p></div>
 </div>
 
-<div id="reader-view">
-<button class="btn-back" onclick="showList()">← Kembali</button>
-<div id="reader-content"></div>
-</div>
+<div class="chips">
+<button class="chip on" onclick="filterCat(this,'semua')">Semua</button>
+<button class="chip" onclick="filterCat(this,'teknologi')">Teknologi</button>
+<button class="chip" onclick="filterCat(this,'domain')">Domain</button>
+<button class="chip" onclick="filterCat(this,'email')">Email</button>
+<button class="chip" onclick="filterCat(this,'termux')">Termux</button>
 </div>
 
-<nav class="bottom-nav">
-<button class="nav-item active" onclick="showList()">Panduan</button>
-<button class="nav-item" onclick="document.getElementById('searchInput').focus()">Cari</button>
-<a class="nav-item" href="https://mail.saifoza.cv">Email</a>
-<a class="nav-item" href="https://github.com/saicore666">GitHub</a>
+<h2 class="section" id="artikel">Artikel terbaru</h2>
+<div id="daftar">
+<article class="card" data-cat="domain"><span class="cat">Domain</span><h3>saifoza.cv: domain .cv pertamaku, DNS di Cloudflare</h3><p>Kenapa .cv tidak bisa transfer ke Cloudflare Registrar, dan bagaimana nameserver-nya tetap bisa dipindah dari hola.cv.</p><div class="meta"><span>18 Des 2026</span><span>3 menit</span><span class="read">Baca →</span></div></article>
+<article class="card" data-cat="email"><span class="cat">Email</span><h3>Ruang Email CV: terima email tanpa Gmail</h3><p>Cloudflare Email Routing + Worker jadi kotak masuk sendiri di mail.saifoza.cv, lengkap tombol buat alamat dan email acak.</p><div class="meta"><span>18 Des 2026</span><span>4 menit</span><span class="read">Baca →</span></div></article>
+<article class="card" data-cat="termux"><span class="cat">Termux</span><h3>Konfigurasi dasar Termux &amp; paket jaringan</h3><p>Update repositori lalu pasang nmap, curl, dan net-tools di Android tanpa root.</p><div class="meta"><span>18 Des 2026</span><span>3 menit</span><span class="read">Baca →</span></div></article>
+<article class="card" data-cat="teknologi"><span class="cat">Teknologi</span><h3>Blog ini dihosting gratis di GitHub Pages</h3><p>Edit kode, 1–2 menit kemudian tampilan berubah. Domain sendiri, HTTPS otomatis.</p><div class="meta"><span>18 Des 2026</span><span>2 menit</span><span class="read">Baca →</span></div></article>
+</div>
+<div id="kosong">Tidak ada artikel yang cocok.</div>
+
+<footer>© 2026 Sai · saifoza.cv<br>Material You Dark · GitHub Pages</footer>
+</div>
+
+<a class="fab" href="https://mail.saifoza.cv" aria-label="Ruang Email">✉️</a>
+<nav class="nav-bar">
+<a class="nav-item active" href="#"><span class="pill">🏠</span>Beranda</a>
+<a class="nav-item" href="#artikel"><span class="pill">📰</span>Artikel</a>
+<a class="nav-item" href="https://mail.saifoza.cv"><span class="pill">💌</span>Email</a>
+<a class="nav-item" href="https://github.com/saicore666"><span class="pill">🐙</span>GitHub</a>
 </nav>
 
 <script>
-var kat='all';
-var artikel={
-termux:{judul:'Konfigurasi Dasar Termux & Instalasi Paket Analisis Jaringan',isi:'<p class="reader-text">Pertama update repositori Termux, lalu pasang paket dasar untuk analisis jaringan. Semua dari HP, tanpa root.</p><div class="terminal-box"><div class="terminal-top"><span>termux</span><button class="copy-btn" onclick="salin(this)">Salin</button></div><div class="terminal-code">pkg update && pkg upgrade
-pkg install nmap curl net-tools dnsutils</div></div><p class="reader-text">Cek instalasi dengan <b>nmap --version</b> dan <b>curl --version</b>. Untuk ping dan traceroute, paket inetutils bisa ditambahkan bila tersedia di repo.</p>'},
-network:{judul:'Daftar Kode Dial Rahasia Android untuk Cek Sinyal, Ping & DNS',isi:'<p class="reader-text">Buka aplikasi Telepon lalu ketik kode berikut untuk masuk menu Testing Info.</p><div class="terminal-box"><div class="terminal-top"><span>dialer</span><button class="copy-btn" onclick="salin(this)">Salin</button></div><div class="terminal-code">*#*#4636#*#*</div></div><p class="reader-text">Di menu Phone Information kamu bisa melihat kekuatan sinyal (dBm), jenis jaringan, dan mengubah mode jaringan pilihan. Hati-hati: mengunci ke LTE only bisa membuat panggilan suara gagal di area tanpa VoLTE.</p>'},
-hp:{judul:'Menghapus Bloatware Sistem Android Menggunakan Wireless ADB',isi:'<p class="reader-text">Aktifkan Wireless Debugging di Opsi Pengembang, pasangkan perangkat, lalu hapus aplikasi bawaan untuk user saat ini tanpa root.</p><div class="terminal-box"><div class="terminal-top"><span>adb</span><button class="copy-btn" onclick="salin(this)">Salin</button></div><div class="terminal-code">adb pair 192.168.1.10:37123
-adb connect 192.168.1.10:41235
-adb shell pm uninstall -k --user 0 com.contoh.bloatware</div></div><p class="reader-text">Ganti nama paket dengan aplikasi yang benar-benar kamu kenal. Aplikasi yang dihapus dengan cara ini bisa dikembalikan lewat reset pabrik atau perintah cmd package install-existing.</p>'}
-};
-function tampil(){var q=document.getElementById('searchInput').value.toLowerCase(),n=0;
-document.querySelectorAll('#articleList .card').forEach(function(c){var ok=(kat==='all'||c.dataset.cat===kat)&&c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)n++});
+var kat='semua';
+function tampil(){var q=document.getElementById('q').value.toLowerCase(),n=0;
+document.querySelectorAll('#daftar .card').forEach(function(c){var ok=(kat==='semua'||c.dataset.cat===kat)&&c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)n++});
 document.getElementById('kosong').style.display=n?'none':'block'}
-function searchArticles(){tampil()}
-function filterCat(k,el){kat=k;document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});el.classList.add('active');tampil()}
-function showReader(k){var a=artikel[k];document.getElementById('reader-content').innerHTML='<h1 class="reader-title">'+a.judul+'</h1>'+a.isi;
-document.getElementById('list-view').style.display='none';document.getElementById('reader-view').style.display='block';window.scrollTo(0,0)}
-function showList(){document.getElementById('reader-view').style.display='none';document.getElementById('list-view').style.display='block';window.scrollTo(0,0)}
-function salin(btn){var teks=btn.closest('.terminal-box').querySelector('.terminal-code').textContent;
-if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)})}}
+function filterCat(el,k){kat=k;document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});el.classList.add('on');tampil()}
 </script>
 </body>
 </html>
