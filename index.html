@@ -3,85 +3,82 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>saifoza.cv — Neo-Tokyo Bento Blog</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>saifoza.cv — Manga Brutal Dark Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg-main:#090D16;--bg-card:#111827;--bg-card-hover:#172033;--border-subtle:rgba(56,189,248,.18);--accent-cyan:#38BDF8;--accent-pink:#F472B6;--text-primary:#F1F5F9;--text-secondary:#94A3B8}
+:root{--bg-page:#0B0B0E;--bg-panel:#16161D;--ink-white:#F8FAFC;--ink-muted:#CBD5E1;--accent-yellow:#FACC15;--accent-red:#F43F5E;--accent-cyan:#22D3EE;--border-thick:2.5px solid #F8FAFC;--shadow-hard:4px 4px 0px #F8FAFC}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background-color:#05070B;color:var(--text-primary);font-family:'Inter',sans-serif;display:flex;justify-content:center;min-height:100vh}
+body{background-color:#050507;color:var(--ink-white);font-family:'Space Grotesk',sans-serif;display:flex;justify-content:center;min-height:100vh}
 a{color:inherit;text-decoration:none}
-.mobile-shell{width:100%;max-width:430px;background-color:var(--bg-main);min-height:100vh;padding:20px 16px 95px;position:relative;border-left:1px solid #1E293B;border-right:1px solid #1E293B}
-.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.05rem;letter-spacing:-.5px}
-.brand span{color:var(--accent-cyan)}
-.jp-badge{font-size:.7rem;padding:3px 8px;border-radius:99px;background:rgba(56,189,248,.1);color:var(--accent-cyan);border:1px solid var(--border-subtle);font-family:'JetBrains Mono',monospace}
-.bento-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.bento-card{background-color:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:16px;position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease;display:block}
-.bento-card:active{transform:scale(.98)}
+.mobile-shell{width:100%;max-width:430px;background-color:var(--bg-page);background-image:radial-gradient(rgba(248,250,252,.08) 1px,transparent 1px);background-size:14px 14px;min-height:100vh;padding:18px 16px 96px;border-left:2px solid #27272A;border-right:2px solid #27272A}
+.manga-header{background-color:var(--accent-yellow);color:#0B0B0E;border:2.5px solid #0B0B0E;box-shadow:4px 4px 0px var(--accent-red);padding:12px 14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.manga-title{font-size:1.15rem;font-weight:700;letter-spacing:-.5px;text-transform:uppercase}
+.issue-tag{background-color:#0B0B0E;color:var(--accent-yellow);font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;padding:4px 8px}
+.manga-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.panel{background-color:var(--bg-panel);border:var(--border-thick);box-shadow:var(--shadow-hard);padding:14px;position:relative;transition:transform .12s ease,box-shadow .12s ease;display:block}
+.panel:active{transform:translate(3px,3px);box-shadow:1px 1px 0px var(--ink-white)}
 .span-2{grid-column:span 2}
-.watermark{position:absolute;right:12px;bottom:6px;font-size:2.2rem;font-weight:700;color:rgba(255,255,255,.03);pointer-events:none;user-select:none}
-.profile-box{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#111827 0%,#161E31 100%)}
-.avatar{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-pink));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;color:#090D16;flex-shrink:0}
-.profile-info h1{font-size:1rem;margin-bottom:4px}
-.profile-info p{font-size:.8rem;color:var(--text-secondary);line-height:1.4}
-.widget-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-secondary);text-transform:uppercase;margin-bottom:8px;display:block}
-.widget-title{font-size:.95rem;font-weight:600;color:var(--text-primary)}
-.status-dot{display:inline-block;width:8px;height:8px;background-color:var(--accent-pink);border-radius:50%;margin-right:6px;box-shadow:0 0 8px var(--accent-pink)}
-.featured-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent-pink);background:rgba(244,114,182,.12);padding:4px 10px;border-radius:8px;margin-bottom:10px}
-.article-title{font-size:1.05rem;font-weight:700;line-height:1.4;margin-bottom:8px}
-.article-excerpt{font-size:.85rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px}
-.article-meta{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent-cyan)}
-.section-header{margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--text-secondary);font-family:'JetBrains Mono',monospace}
-.post-item{display:flex;flex-direction:column;gap:6px;cursor:pointer}
-.post-item:hover{background-color:var(--bg-card-hover);border-color:var(--accent-cyan)}
-.post-top{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-secondary)}
-.post-cat{color:var(--accent-cyan)}
-.bottom-nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;background:rgba(17,24,39,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border-subtle);border-radius:22px;display:flex;justify-content:space-around;padding:12px 8px;box-shadow:0 10px 25px rgba(0,0,0,.5);z-index:20}
-.nav-btn{background:none;border:none;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
-.nav-btn.active{color:var(--accent-cyan);font-weight:700}
+.sfx-text{position:absolute;top:8px;right:10px;font-family:'Space Mono',monospace;font-size:.75rem;font-weight:700;color:var(--accent-cyan);opacity:.85}
+.author-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.manga-avatar{width:52px;height:52px;background-color:var(--accent-red);border:var(--border-thick);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;color:var(--ink-white);flex-shrink:0}
+.speech-bubble{background-color:var(--ink-white);color:#0B0B0E;padding:10px 12px;font-family:'Space Mono',monospace;font-size:.78rem;line-height:1.45;border:2px solid #0B0B0E;position:relative}
+.panel-label{display:inline-block;background-color:var(--ink-white);color:#0B0B0E;font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;padding:2px 6px;margin-bottom:8px;text-transform:uppercase}
+.panel-stat{font-size:1.15rem;font-weight:700}
+.featured-panel{background:linear-gradient(180deg,#1E1B2E 0%,#16161D 100%);border-color:var(--accent-cyan);box-shadow:4px 4px 0px var(--accent-cyan)}
+.badge-hot{display:inline-block;background-color:var(--accent-red);color:var(--ink-white);font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;padding:3px 8px;border:1.5px solid var(--ink-white);margin-bottom:10px}
+.post-title{font-size:1.05rem;line-height:1.35;margin-bottom:8px}
+.post-desc{font-family:'Space Mono',monospace;font-size:.78rem;color:var(--ink-muted);line-height:1.5;margin-bottom:12px}
+.read-btn{display:inline-block;background-color:var(--accent-yellow);color:#0B0B0E;font-family:'Space Mono',monospace;font-size:.75rem;font-weight:700;padding:6px 12px;border:2px solid #0B0B0E;text-decoration:none}
+.chapter-bar{margin:22px 0 14px;padding:6px 10px;background-color:var(--ink-white);color:#0B0B0E;font-family:'Space Mono',monospace;font-size:.78rem;font-weight:700;display:flex;justify-content:space-between}
+.list-panel{cursor:pointer}
+.list-meta{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent-yellow);margin-bottom:4px;display:flex;justify-content:space-between}
+.bottom-nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;background-color:var(--bg-panel);border:var(--border-thick);box-shadow:4px 4px 0px var(--accent-yellow);display:flex;justify-content:space-around;padding:10px 6px;z-index:20}
+.nav-btn{background:none;border:none;color:var(--ink-muted);font-family:'Space Mono',monospace;font-size:.76rem;font-weight:700;padding:6px 12px;cursor:pointer}
+.nav-btn.active{background-color:var(--accent-yellow);color:#0B0B0E}
 </style>
 </head>
 <body>
 <div class="mobile-shell">
-<header class="top-bar">
-<div class="brand">SAIFOZA<span>.CV</span></div>
-<div class="jp-badge">深夜モード // 01</div>
+<header class="manga-header">
+<div class="manga-title">SAIFOZA.CV // LOG</div>
+<div class="issue-tag">VOL. 01</div>
 </header>
-<main class="bento-grid">
-<section class="bento-card span-2 profile-box">
-<div class="avatar">S</div>
-<div class="profile-info"><h1>Catatan Malam Sai</h1><p>Jurnal pribadi seputar teknologi web, domain .cv, dan cerita tengah malam — dibangun dari HP.</p></div>
-<div class="watermark">ネオ東京</div>
+<main class="manga-grid">
+<section class="panel span-2">
+<span class="sfx-text">ドン!! (DON!!)</span>
+<div class="author-row">
+<div class="manga-avatar">S</div>
+<div><h1 style="font-size:1rem;">Jurnal Sai &amp; Kode</h1><span style="font-family:'Space Mono',monospace;font-size:.72rem;color:var(--accent-yellow);">@saifoza</span></div>
+</div>
+<div class="speech-bubble">"Selamat datang! Di sini saya menulis catatan teknologi, domain .cv, dan proyek yang kubangun dari HP."</div>
 </section>
-<section class="bento-card">
-<span class="widget-label">// Topik</span>
-<div class="widget-title">4 Artikel</div>
-<div style="font-size:.75rem;color:var(--accent-cyan);margin-top:4px;">Tech &amp; Domain</div>
-<div class="watermark">記事</div>
+<section class="panel">
+<span class="panel-label">GENRE</span>
+<div class="panel-stat">TECH</div>
+<div style="font-family:'Space Mono',monospace;font-size:.72rem;color:var(--accent-cyan);margin-top:4px;">+4 Artikel</div>
 </section>
-<a class="bento-card" href="https://mail.saifoza.cv">
-<span class="widget-label">// Email</span>
-<div class="widget-title"><span class="status-dot"></span>Ruang Email</div>
-<div style="font-size:.75rem;color:var(--text-secondary);margin-top:4px;">mail.saifoza.cv</div>
-<div class="watermark">音楽</div>
+<a class="panel" href="https://mail.saifoza.cv">
+<span class="panel-label">EMAIL</span>
+<div class="panel-stat">ON AIR</div>
+<div style="font-family:'Space Mono',monospace;font-size:.72rem;color:var(--accent-red);margin-top:4px;">● mail.saifoza.cv</div>
 </a>
-<article class="bento-card span-2">
-<span class="featured-tag">★ PILIHAN EDITOR</span>
-<h2 class="article-title">Mengapa Estetika Kota Malam di Anime Terasa Begitu Menenangkan?</h2>
-<p class="article-excerpt">Membahas penggunaan palet warna biru gelap, pencahayaan lampu jalan, dan suasana sunyi dalam karya animasi modern.</p>
-<div class="article-meta"><span>#AESTHETIC</span><span>5 MENIT BACA →</span></div>
+<article class="panel span-2 featured-panel">
+<span class="badge-hot">★ CHAPTER UTAMA</span>
+<h2 class="post-title">Bedah Sinematografi &amp; Pertarungan Epik di Anime Musim Ini</h2>
+<p class="post-desc">Mengapa teknik kamera dinamis dan garis aksi hitam-putih mampu membuat adegan pertarungan terasa jauh lebih intens.</p>
+<a href="#arsip" class="read-btn">BACA PANEL →</a>
 </article>
 </main>
-<div class="section-header"><span>TULISAN TERBARU</span><span>[03]</span></div>
-<section class="bento-grid" id="arsip">
-<article class="bento-card span-2 post-item"><div class="post-top"><span class="post-cat">#TECH-NOTES</span><span>18 DES 2026</span></div><h3 class="widget-title">Membangun Antarmuka Mobile Dark Mode yang Ramah di Mata</h3></article>
-<article class="bento-card span-2 post-item"><div class="post-top"><span class="post-cat">#DOMAIN</span><span>18 DES 2026</span></div><h3 class="widget-title">saifoza.cv: Domain .cv, DNS Cloudflare, Hosting GitHub Pages</h3></article>
-<article class="bento-card span-2 post-item"><div class="post-top"><span class="post-cat">#EMAIL</span><span>18 DES 2026</span></div><h3 class="widget-title">Ruang Email CV: Terima Email Tanpa Gmail</h3></article>
+<div class="chapter-bar"><span>DAFTAR CHAPTER</span><span>[03]</span></div>
+<section class="manga-grid" id="arsip">
+<article class="panel span-2 list-panel"><div class="list-meta"><span>#DOMAIN</span><span>18 DES 2026</span></div><h3 style="font-size:.96rem;line-height:1.4;">saifoza.cv: Domain .cv, DNS Cloudflare, Hosting GitHub Pages</h3></article>
+<article class="panel span-2 list-panel"><div class="list-meta"><span>#EMAIL</span><span>18 DES 2026</span></div><h3 style="font-size:.96rem;line-height:1.4;">Ruang Email CV: Terima Email Tanpa Gmail</h3></article>
+<article class="panel span-2 list-panel"><div class="list-meta"><span>#DESAIN-UI</span><span>18 DES 2026</span></div><h3 style="font-size:.96rem;line-height:1.4;">Menerapkan Gaya Neo-Brutalism pada Blog Pribadi</h3></article>
 </section>
 <nav class="bottom-nav">
-<a class="nav-btn active" href="#"><span>⌂</span><span>Beranda</span></a>
-<a class="nav-btn" href="#arsip"><span>▤</span><span>Arsip</span></a>
-<a class="nav-btn" href="https://mail.saifoza.cv"><span>✉</span><span>Pesan</span></a>
+<a class="nav-btn active" href="#">[HOME]</a>
+<a class="nav-btn" href="#arsip">[ARSIP]</a>
+<a class="nav-btn" href="https://mail.saifoza.cv">[PESAN]</a>
 </nav>
 </div>
 </body>
