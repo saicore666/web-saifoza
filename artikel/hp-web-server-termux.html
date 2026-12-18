@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cara Menjadikan HP Android sebagai Web Server dengan Termux — NET.TOKYO</title>
+<meta name="description" content="Panduan lengkap dari nol: pasang Termux, Apache/Nginx/PHP, buat halaman web, akses dari HP lain di WiFi yang sama, sampai online ke internet dengan Cloudflare Tunnel.">
+<link rel="canonical" href="https://saifoza.cv/artikel/hp-web-server-termux.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Cara Menjadikan HP Android sebagai Web Server dengan Termux">
+<meta property="og:description" content="Panduan lengkap dari nol: pasang Termux, Apache/Nginx/PHP, buat halaman web, akses dari HP lain di WiFi yang sama, sampai online ke internet dengan Cloudflare Tunnel.">
+<meta property="og:url" content="https://saifoza.cv/artikel/hp-web-server-termux.html">
+<meta property="og:image" content="https://saifoza.cv/assets/cover-hp-web-server-termux.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=12">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cara Menjadikan HP Android sebagai Web Server dengan Termux","description":"Panduan lengkap dari nol: pasang Termux, Apache/Nginx/PHP, buat halaman web, akses dari HP lain di WiFi yang sama, sampai online ke internet dengan Cloudflare Tunnel.","datePublished":"2026-12-19","author":{"@type":"Person","name":"Sai"},"mainEntityOfPage":"https://saifoza.cv/artikel/hp-web-server-termux.html"}</script>
+</head><body><a class="skip-link" href="#main">Lewati ke konten</a><div id="progress"></div>
+<header class="navbar"><div class="nav-inner"><a class="brand" href="../index.html"><span>NET<span style="color:var(--accent-blue)">.TOKYO</span></span></a></div></header>
+<div class="layout-wrapper" style="grid-template-columns:1fr;max-width:860px"><main id="main">
+<nav class="breadcrumb"><a href="../index.html">Beranda</a> / <a href="../arsip.html">Arsip</a> / TERMUX</nav>
+<img class="cover-strip" src="../assets/cover-hp-web-server-termux.svg" alt="Sampul: Cara Menjadikan HP Android sebagai Web Server dengan Termux">
+<div class="doc-box">
+<span class="tag-termux">● TERMUX</span>
+<h1 style="margin:14px 0 8px">Cara Menjadikan HP Android sebagai Web Server dengan Termux</h1>
+<p style="color:var(--text-muted)">2026-12-19 · 10 min baca · oleh Sai</p>
+
+<p>HP Android lama atau HP yang sedang kamu pakai bisa jadi web server sungguhan: halaman web yang kamu buat di HP bisa dibuka dari HP, laptop, atau komputer lain. Semuanya gratis, tanpa root, cukup aplikasi <b>Termux</b>. Panduan ini lengkap dari nol sampai web kamu bisa diakses dari internet.</p>
+<h2>Yang kamu butuhkan</h2>
+<ul><li>HP Android (RAM 2 GB pun cukup)</li><li>Koneksi internet untuk unduh paket pertama kali</li><li>Aplikasi Termux versi terbaru</li></ul>
+<p><b>Penting:</b> pasang Termux dari <b>F-Droid</b> atau GitHub resminya, jangan dari Play Store — versi Play Store sudah lama tidak diperbarui dan paketnya sering gagal dipasang.</p>
+<h2>Langkah 1 — Siapkan Termux</h2>
+<p>Buka Termux, lalu perbarui paket dan beri izin akses penyimpanan:</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">pkg update &amp;&amp; pkg upgrade -y
+termux-setup-storage</div></div>
+<p>Tekan <b>Izinkan</b> saat Android meminta izin akses file. Setelah itu HP siap dipasangi server.</p>
+<h2>Langkah 2 — Pasang web server</h2>
+<p>Ada tiga pilihan. Pilih sesuai kebutuhan:</p>
+<h3>Pilihan A: Apache + PHP (paling lengkap, mirip hosting)</h3>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">pkg install apache2 php php-apache -y</div></div>
+<p>Folder web-nya ada di <code>$PREFIX/share/apache2/default-site/htdocs</code>. Jalankan server:</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">apachectl start</div></div>
+<h3>Pilihan B: Nginx (ringan dan cepat)</h3>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">pkg install nginx -y
+nginx</div></div>
+<p>Folder web Nginx ada di <code>$PREFIX/share/nginx/html</code>.</p>
+<h3>Pilihan C: Python (paling simpel, tanpa pasang apa-apa)</h3>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">pkg install python -y
+mkdir -p ~/web &amp;&amp; cd ~/web
+python -m http.server 8080</div></div>
+<p>Folder <code>~/web</code> langsung jadi folder web. Cocok untuk coba-coba cepat.</p>
+<h2>Langkah 3 — Buat halaman web pertamamu</h2>
+<p>Contoh memakai Apache. Buat file <code>index.html</code> di folder web:</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">cd $PREFIX/share/apache2/default-site/htdocs
+cat &gt; index.html &lt;&lt;&#x27;EOF&#x27;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;id&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Web dari HP Sai&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Halo, ini web server dari HP Android!&lt;/h1&gt;
+&lt;p&gt;Dijalankan dengan Termux + Apache.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+EOF</div></div>
+<p>Mau PHP juga bisa, buat <code>info.php</code> berisi <code>&lt;?php phpinfo(); ?&gt;</code> lalu buka di browser.</p>
+<h2>Langkah 4 — Buka dari HP itu sendiri</h2>
+<p>Buka browser di HP yang sama, ketik alamat:</p>
+<div class="code-block"><div class="code-head"><span>text</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">http://127.0.0.1:8080</div></div>
+<p>Apache di Termux berjalan di port <b>8080</b> (bukan 80, karena port di bawah 1024 butuh root). Nginx juga 8080. Kalau halamanmu muncul, server berhasil jalan.</p>
+<h2>Langkah 5 — Buka dari perangkat lain di WiFi yang sama</h2>
+<p>Cari alamat IP HP di jaringan WiFi:</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">ifconfig | grep inet</div></div>
+<p>Biasanya berbentuk <code>192.168.1.x</code> atau <code>192.168.0.x</code>. Dari HP/laptop lain yang tersambung ke WiFi yang sama, buka:</p>
+<div class="code-block"><div class="code-head"><span>text</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">http://192.168.1.10:8080</div></div>
+<p>Ganti <code>192.168.1.10</code> dengan IP HP kamu. Sekarang HP kamu sudah jadi server untuk satu rumah/kantor.</p>
+<h2>Langkah 6 — Supaya server tidak mati</h2>
+<p>Android suka mematikan aplikasi latar belakang. Lakukan tiga hal ini:</p>
+<ul><li>Di Termux, jalankan <code>termux-wake-lock</code> agar CPU tetap bangun</li><li>Di Pengaturan Android, matikan penghemat baterai untuk Termux (Baterai → Tanpa batasan)</li><li>Colokkan charger kalau server mau jalan lama</li></ul>
+<p>Untuk menghentikan server: <code>apachectl stop</code> (Apache) atau <code>nginx -s stop</code> (Nginx).</p>
+<h2>Langkah 7 — Online ke internet (opsional)</h2>
+<p>Supaya web HP kamu bisa dibuka dari mana saja, pakai <b>Cloudflare Tunnel</b> — gratis dan tidak perlu IP publik:</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Salin</button></div><div class="code-body">pkg install cloudflared -y
+cloudflared tunnel --url http://localhost:8080</div></div>
+<p>Cloudflare akan memberi alamat publik seperti <code>https://xxxx.trycloudflare.com</code>. Bagikan alamat itu, siapa pun bisa membuka web dari HP kamu. Tunnel berhenti saat Termux ditutup.</p>
+<h2>Masalah yang sering terjadi</h2>
+<ul>
+<li><b>Browser tidak bisa membuka 127.0.0.1:8080</b> — server belum jalan. Jalankan ulang <code>apachectl start</code>, lalu cek dengan <code>curl http://127.0.0.1:8080</code> di Termux.</li>
+<li><b>Perangkat lain tidak bisa akses</b> — pastikan satu WiFi yang sama, dan matikan VPN di HP server.</li>
+<li><b>Port sudah dipakai</b> — ganti port di file konfigurasi, atau hentikan server lama dulu.</li>
+<li><b>Server mati sendiri</b> — penghemat baterai Android. Ikuti Langkah 6.</li>
+</ul>
+<h2>Kesimpulan</h2>
+<p>Dengan Termux, HP Android berubah jadi web server beneran: Apache/PHP untuk web lengkap, Nginx untuk yang ringan, Python untuk yang simpel. Di WiFi yang sama cukup pakai IP lokal, dan Cloudflare Tunnel membuatnya online ke seluruh internet. Cocok untuk belajar web, hosting halaman pribadi, atau memanfaatkan HP lama.</p>
+
+<div class="share-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+<button class="share-btn" onclick="bagikan()">Bagikan</button>
+<a class="share-btn" href="https://wa.me/?text=Cara Menjadikan HP Android sebagai Web Server dengan Termux%20https://saifoza.cv/artikel/hp-web-server-termux.html">WhatsApp</a>
+<a class="share-btn" href="https://t.me/share/url?url=https://saifoza.cv/artikel/hp-web-server-termux.html&text=Cara Menjadikan HP Android sebagai Web Server dengan Termux">Telegram</a>
+</div></div>
+<section class="comment-box"><h2>Komentar</h2>
+<div id="daftar-komentar"><p class="comment-empty">Memuat komentar…</p></div>
+<form class="comment-form" onsubmit="kirimKomentar(event)">
+<input name="nama" required maxlength="40" placeholder="Nama kamu" aria-label="Nama">
+<textarea name="pesan" required maxlength="1000" placeholder="Tulis pesan…" aria-label="Pesan"></textarea>
+<button type="submit">Kirim Komentar</button></form></section>
+<section class="newsletter-box"><h2>Ikuti artikel baru</h2>
+<p>Daftar lewat email, atau ikuti RSS supaya tidak ketinggalan panduan baru.</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/saifoza" method="post" target="_blank">
+<input type="email" name="email" required placeholder="email@kamu.com" aria-label="Email">
+<button type="submit">Daftar</button></form>
+<p style="margin-top:10px"><a href="../feed.xml" style="font-weight:700;text-decoration:underline">Atau ikuti lewat RSS</a></p></section>
+<div class="author-box"><div class="ava">S</div><div><b>Sai</b><br><span style="color:#444;font-size:.9rem">Membangun web, email domain sendiri, dan aplikasi Android — semuanya dari HP.</span></div></div>
+</main></div>
+<footer><nav class="footer-nav"><a href="../index.html">Beranda</a><a href="../arsip.html">Arsip</a><a href="../tentang.html">Tentang</a><a href="../feed.xml">RSS</a></nav>© 2026 Sai · saifoza.cv</footer>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button>
+<script src="../assets/app.js?v=12"></script></body></html>
