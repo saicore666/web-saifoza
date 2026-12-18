@@ -139,3 +139,35 @@ html[data-theme="light"] .hero-box p{color:var(--text-muted)}
 .article-card{display:flex;flex-direction:column}
 .article-card .card-desc{flex:1}
 .doc-box h1,.reader-title{font-size:1.3rem;font-weight:600;line-height:1.4}
+
+/* === Neo-Brutalism rapi (pilihan Sai) === */
+:root{--bg-main:#FFF6E5;--bg-surface:#FFFFFF;--bg-surface-hover:#FFF1D6;--bg-code:#111111;--border:#111111;--accent-green:#00C853;--accent-blue:#2979FF;--accent-amber:#FF5252;--text-main:#111111;--text-muted:#444444}
+body{background:#FFF6E5;background-image:radial-gradient(rgba(17,17,17,.14) 1.2px,transparent 1.2px);background-size:16px 16px;font-family:'Space Grotesk','Inter',sans-serif;color:var(--text-main)}
+.navbar{background:#FFD93D;border-bottom:3px solid #111;backdrop-filter:none}
+.brand{font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;color:#111}
+.search-input,.theme-btn{background:#fff;border:2.5px solid #111;border-radius:0;box-shadow:3px 3px 0 #111;color:#111;min-height:46px}
+.sidebar,.toc-box,.hero-box,.article-card,.doc-box{background:#fff;border:2.5px solid #111;border-radius:0;box-shadow:5px 5px 0 #111;backdrop-filter:none;color:#111}
+.hero-box{background:#6BCBFF}
+.hero-box p{color:#222}
+.article-card:hover{background:#FFF1D6;transform:translate(-2px,-2px);box-shadow:7px 7px 0 #111;border-color:#111}
+.article-card:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #111}
+.card-title{color:#111}.card-desc{color:#444}
+.tag-termux,.tag-net,.tag-hp{border:2px solid #111;border-radius:0;font-weight:700;font-family:'Space Mono',monospace}
+.tag-termux{background:#69F0AE;color:#111}.tag-net{background:#82B1FF;color:#111}.tag-hp{background:#FF8A80;color:#111}
+.menu-btn,.tab-pill{border-radius:0;font-family:'Space Mono',monospace;color:#111}
+.menu-btn.active{background:#FFD93D;color:#111;border:2px solid #111;font-weight:700}
+.tab-pill{background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111}
+.tab-pill.active{background:#FFD93D;border-color:#111;color:#111}
+.back-btn,.share-btn{background:#FFD93D;border:2.5px solid #111;border-radius:0;box-shadow:3px 3px 0 #111;color:#111;font-family:'Space Mono',monospace;font-weight:700}
+.code-block{border:2.5px solid #111;border-radius:0;background:#111}
+.code-head{background:#222;color:#FFD93D}
+.code-body{color:#69F0AE}
+.copy-btn{background:#FFD93D;color:#111;border:2px solid #111;border-radius:0;font-weight:700}
+.sidebar-title{color:#111;font-weight:700}
+footer{color:#444}
+html[data-theme="light"]{--bg-main:#FFF6E5;--bg-surface:#FFFFFF;--text-main:#111111;--text-muted:#444444;--border:#111111}
+html[data-theme="light"] body{background:#FFF6E5;background-image:radial-gradient(rgba(17,17,17,.14) 1.2px,transparent 1.2px);background-size:16px 16px}
+html[data-theme="light"] .navbar{background:#FFD93D;border-bottom:3px solid #111}
+html[data-theme="light"] .sidebar,html[data-theme="light"] .toc-box,html[data-theme="light"] .article-card,html[data-theme="light"] .doc-box{background:#fff;border-color:#111;box-shadow:5px 5px 0 #111}
+html[data-theme="light"] .hero-box{background:#6BCBFF;color:#111}
+html[data-theme="light"] .hero-box p{color:#222}
