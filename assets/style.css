@@ -192,3 +192,18 @@ html[data-theme="light"] .hero-box p{color:#222}
 .newsletter-box input{flex:1;min-width:200px;border:2.5px solid #111;padding:12px;font-size:1rem;background:#fff;color:#111}
 .newsletter-box button{background:#111;color:#FFD93D;border:2.5px solid #111;padding:12px 20px;font-weight:700;cursor:pointer;min-height:48px}
 .cover-strip{width:100%;border:2.5px solid #111;display:block;margin-bottom:14px}
+
+/* komentar nama+pesan + poles akhir */
+.comment-form{display:grid;gap:10px;margin-top:14px}
+.comment-form input,.comment-form textarea{border:2.5px solid #111;padding:12px;font-size:1rem;font-family:inherit;background:#FFFDF5;color:#111;width:100%}
+.comment-form textarea{min-height:96px;resize:vertical}
+.comment-form button{background:#111;color:#FFD93D;border:2.5px solid #111;padding:13px;font-weight:700;cursor:pointer;min-height:50px;font-size:1rem}
+.comment-item{border:2.5px solid #111;background:#FFFDF5;padding:14px;margin-top:12px;box-shadow:4px 4px 0 #111}
+.comment-item b{display:block;margin-bottom:4px}
+.comment-item small{color:#666;font-family:'Space Mono',monospace;font-size:.72rem}
+.comment-empty{color:#666;margin-top:12px}
+.layout-wrapper{padding-top:28px}
+.hero-box h1{font-size:1.45rem}
+.article-card{padding:20px}
+.doc-box{line-height:1.75}
+.doc-box h2{margin-top:26px}
