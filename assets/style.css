@@ -90,3 +90,7 @@ footer{text-align:center;padding:26px 18px 40px;color:var(--muted)}
 .newsletter-box p.rss{margin-top:10px}
 
 .brand-logo{height:42px;width:auto;display:block}
+
+.category-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.count{display:inline-block;background:var(--ink);color:var(--yellow);border:2px solid var(--ink);min-width:26px;text-align:center;padding:0 6px;margin-left:6px;font-weight:700}
+.tab-pill.active .count{background:#fff;color:var(--ink)}
