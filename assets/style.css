@@ -124,3 +124,10 @@ html[data-theme="light"] .navbar{background-color:rgba(246,240,250,.55);border-b
 html[data-theme="light"] .sidebar,html[data-theme="light"] .toc-box,html[data-theme="light"] .article-card,html[data-theme="light"] .doc-box{border-color:var(--border);box-shadow:0 8px 32px rgba(103,80,164,.18)}
 html[data-theme="light"] .hero-box{background:linear-gradient(150deg,rgba(234,221,255,.85),rgba(255,216,228,.8));color:#381E72}
 html[data-theme="light"] .hero-box p{color:#4F378B}
+
+/* hero diserasikan dengan kartu lain */
+.hero-box{background:var(--bg-surface);color:var(--text-main);border:1px solid var(--border)}
+.hero-box p{color:var(--text-muted);font-size:.9rem}
+.hero-box h1{font-size:1.3rem;font-weight:600}
+html[data-theme="light"] .hero-box{background:var(--bg-surface);color:var(--text-main)}
+html[data-theme="light"] .hero-box p{color:var(--text-muted)}
