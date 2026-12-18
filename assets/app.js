@@ -1,11 +1,10 @@
 
-function salin(btn){var teks=btn.closest('.code-block').querySelector('.code-body').textContent;
-if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)})}}
-function toggleTheme(){var h=document.documentElement;var t=h.getAttribute('data-theme')==='light'?'dark':'light';
-h.setAttribute('data-theme',t);try{localStorage.setItem('tema',t)}catch(e){}
-document.querySelectorAll('.theme-btn').forEach(function(b){b.textContent=t==='light'?'🌙':'☀️'})}
-(function(){try{var t=localStorage.getItem('tema');if(t){document.documentElement.setAttribute('data-theme',t);
-document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.theme-btn').forEach(function(b){b.textContent=t==='light'?'🌙':'☀️'})})}}catch(e){}})();
+function copyCode(btn){var teks=btn.closest('.code-block').querySelector('.code-body').textContent.trim();
+function ok(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(teks).then(ok).catch(function(){fallback()})}
+else{fallback()}
+function fallback(){var ta=document.createElement('textarea');ta.value=teks;ta.style.position='fixed';ta.style.opacity='0';
+document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');ok()}catch(e){alert('Gagal menyalin, salin manual ya')}document.body.removeChild(ta)}}
 function bagikan(judul){var url=location.href;
 if(navigator.share){navigator.share({title:judul,url:url}).catch(function(){})}
 else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){alert('Link tersalin: '+url)})}}
