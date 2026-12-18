@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SAI FOZA // Termux, Jaringan &amp; Trik HP — saifoza.cv</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20">
+<link rel="stylesheet" href="assets/style.css?v=21">
 <meta name="description" content="SAI FOZA — panduan Termux, jaringan, dan trik HP oleh Sai, dibangun dari HP.">
 <meta property="og:type" content="website"><meta property="og:title" content="SAI FOZA // Termux, Jaringan & Trik HP">
 <meta property="og:description" content="Panduan teknis ringkas: Termux, kode jaringan, optimalisasi Android.">
@@ -48,9 +48,10 @@
 
 <div class="articles-grid" id="cardsContainer">
 <article class="article-card" data-topic="termux" onclick="location.href='artikel/hp-web-server-termux.html'">
-<img class="card-thumb" src="assets/cover-hp-web-server-termux.svg" alt="Thumbnail: Cara Menjadikan HP sebagai Web Server dengan Termux" loading="lazy">
+<div class="card-head"><div class="card-main">
 <div class="card-top"><span class="tag-termux">● TERMUX</span><span class="muted">10 min</span></div>
-<h2 class="card-title">Cara Menjadikan HP Android sebagai Web Server dengan Termux</h2>
+<h2 class="card-title">Cara Menjadikan HP Android sebagai Web Server dengan Termux</h2></div>
+<img class="card-thumb" src="assets/cover-hp-web-server-termux.svg" alt="Thumbnail: Cara Menjadikan HP sebagai Web Server dengan Termux" loading="lazy"></div>
 <p class="card-desc">Panduan lengkap dari nol: pasang Termux, Apache/Nginx/PHP, buat halaman web, akses dari HP lain di WiFi yang sama, sampai online ke internet dengan Cloudflare Tunnel.</p>
 </article>
 </div>
@@ -107,7 +108,7 @@ list.forEach(function(p){postinganAdmin[p.slug]=p;
 var tag=p.cat==='termux'?'tag-termux':(p.cat==='hp'?'tag-hp':'tag-net');
 var el=document.createElement('article');el.className='article-card';el.dataset.topic=p.cat;
 el.onclick=function(){openAdmin(p.slug)};
-el.innerHTML=(p.thumb?'<img class="card-thumb" alt="" loading="lazy">':'')+'<div class="card-top"><span class="'+tag+'">● '+p.catlabel+'</span><span class="muted">'+p.read+'</span></div><h2 class="card-title"></h2><p class="card-desc"></p>';
+el.innerHTML='<div class="card-head"><div class="card-main"><div class="card-top"><span class="'+tag+'">● '+p.catlabel+'</span><span class="muted">'+p.read+'</span></div><h2 class="card-title"></h2><p class="card-desc"></p>';
 if(p.thumb)el.querySelector('.card-thumb').src=p.thumb;el.querySelector('.card-title').textContent=p.title;el.querySelector('.card-desc').textContent=p.desc;
 grid.insertBefore(el,grid.firstChild)});
 tampil()}).catch(function(){tampil()});
@@ -122,5 +123,5 @@ document.getElementById('reader-section').style.display='block';window.scrollTo(
 function salin(btn){var teks=btn.closest('.code-block').querySelector('.code-body').textContent;
 if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)})}}
 </script>
-<script src="assets/app.js?v=20"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
+<script src="assets/app.js?v=21"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
 </html>
