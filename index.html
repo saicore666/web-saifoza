@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SAI FOZA // Termux, Jaringan &amp; Trik HP — saifoza.cv</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=19">
 <meta name="description" content="SAI FOZA — panduan Termux, jaringan, dan trik HP oleh Sai, dibangun dari HP.">
 <meta property="og:type" content="website"><meta property="og:title" content="SAI FOZA // Termux, Jaringan & Trik HP">
 <meta property="og:description" content="Panduan teknis ringkas: Termux, kode jaringan, optimalisasi Android.">
@@ -108,7 +108,8 @@ el.onclick=function(){openAdmin(p.slug)};
 el.innerHTML='<div class="card-top"><span class="'+tag+'">● '+p.catlabel+'</span><span class="muted">'+p.read+'</span></div><h2 class="card-title"></h2><p class="card-desc"></p>';
 el.querySelector('.card-title').textContent=p.title;el.querySelector('.card-desc').textContent=p.desc;
 grid.insertBefore(el,grid.firstChild)});
-tampil()}).catch(function(){});
+tampil()}).catch(function(){tampil()});
+tampil();
 function openAdmin(slug){var p=postinganAdmin[slug];if(!p)return;
 document.getElementById('doc-content').innerHTML='<span class="tag-termux">● '+p.catlabel+'</span><h1></h1><p class="muted">'+p.date+' · '+p.read+' baca · oleh Sai</p>'+p.body;
 document.querySelector('#doc-content h1').textContent=p.title;
@@ -119,5 +120,5 @@ document.getElementById('reader-section').style.display='block';window.scrollTo(
 function salin(btn){var teks=btn.closest('.code-block').querySelector('.code-body').textContent;
 if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent='Salin'},1500)})}}
 </script>
-<script src="assets/app.js?v=18"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
+<script src="assets/app.js?v=19"></script><button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button></body>
 </html>
